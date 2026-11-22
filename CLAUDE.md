@@ -1,6 +1,6 @@
 # Project conventions
 
-Single-page portfolio site (React 18 + TypeScript + Vite) deployed to GitHub Pages. Features are built by an agent pipeline. Run it with `/aidlc-run <requirement text or path to requirement doc>`.
+Single-page portfolio site (React 18 + TypeScript + Vite) deployed to GitHub Pages. Features are built by an agent pipeline. Run it with `/aidlc <requirement, bug description, issue number or slug>`: it routes to the right `aidlc-*` command itself, so the others never need to be called by hand.
 
 Detailed rules live in `.claude/rules/` (`clean-code.md`, `conversation.md`) and are auto-loaded. Respond in Thai when the user writes in another language; ask clarifying questions one at a time with A/B/C choices.
 
@@ -14,10 +14,11 @@ docs/
   progress/             <slug>.md  teammate start/finish log
   reviews/              standards-<date>.md, spec-<date>.md
   blocked/              tickets the pipeline could not finish
+  bugs/                 <slug>.md  /aidlc-fix logs when the root cause was not found
 CONTEXT.md              domain context (single-context layout)
 .claude/
   agents/               exploration, implementer, merger, reviewer-standards, reviewer-spec, fix-implementer, orchestrator
-  commands/             aidlc-run, aidlc-inception, aidlc-construct, aidlc-review
+  commands/             aidlc (entry point), aidlc-run, aidlc-inception, aidlc-construct, aidlc-review, aidlc-fix
   rules/                clean-code.md, conversation.md
   skills/               agent skills
 src/
