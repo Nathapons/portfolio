@@ -1,10 +1,25 @@
 [
     {
       "id": 1,
+      "position": "Information Technology Strategy Manager",
+      "company": "KGI Securities (Thailand) Public Company Limited",
+      "location": "Bangkok, Thailand",
+      "duration": "November, 2026 - Present",
+      "project": "IT Modernization Initiative",
+      "achievements": [
+        "Leading IT Strategy & Transformation initiatives reporting directly to the CTO, with a focus on enterprise architecture modernization across on-premise infrastructure",
+        "Driving adoption of AI-assisted/agentic development practices org-wide, piloting legacy modernization (.NET Framework → .NET 9) as a proof of concept",
+        "Shaping CI/CD and software supply-chain security strategy (SBOM governance via Dependency-Track, self-hosted Git tooling)",
+        "Bridging 6 years of hands-on Full-Stack/DevOps experience in regulated FinTech with enterprise-level technology strategy and governance"
+      ],
+      "technologies": ["Django", "JavaScript", "Google Cloud Platform", "HTML", "Tailwind CSS", "Ajax", "Docker", "Github", "Redis"]
+    },
+    {
+      "id": 2,
       "position": "Full Stack Developer & DevOps",
       "company": "NestiFly Co., Ltd.",
       "location": "Bangkok, Thailand",
-      "duration": "August, 2024 - Present",
+      "duration": "August, 2024 - October, 2026",
       "project": "StockLend by Nestifly",
       "achievements": [
         "Developed and delivered BOT-compliant features including Major Shareholder management, Contract Acceptance workflows, and Investment/Contract Report generation for a regulated Stock Lending P2P platform",
@@ -14,7 +29,7 @@
       "technologies": ["Django", "JavaScript", "Google Cloud Platform", "HTML", "Tailwind CSS", "Ajax", "Docker", "Github", "Redis"]
     },
     {
-      "id": 2,
+      "id": 3,
       "position": "C# Developer",
       "company": "SoftDebut Co., Ltd",
       "location": "Bangkok, Thailand",
@@ -27,7 +42,7 @@
       "technologies": ["ASP.net", "C#", "Umbraco", "Microsoft SQL Server", "Gitlab"]
     },
     {
-      "id": 3,
+      "id": 4,
       "position": "Backend Developer (Python)",
       "company": "Swift Dynamics Co., Ltd.",
       "location": "Bangkok, Thailand",
@@ -41,7 +56,7 @@
       "technologies": ["Django", "Docker", "PostgreSQL", "Jasper Reports", "Github"]
     },
     {
-      "id": 4,
+      "id": 5,
       "position": "Backend Developer (Python)",
       "company": "Mor Corporation",
       "location": "Bangkok, Thailand",
@@ -54,7 +69,7 @@
       "technologies": ["Django", "Docker", "PostgreSQL", "Jasper Reports", "Gitlab"]
     },
     {
-      "id": 5,
+      "id": 6,
       "position": "Internet of Things Engineer",
       "company": "Fujikura Electronics (Thailand) Ltd.,",
       "location": "Ayutthaya, Thailand",
