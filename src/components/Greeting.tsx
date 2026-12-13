@@ -66,7 +66,7 @@ const Greeting: React.FC<Props> = ({ isComp }) => {
                             <Title level={3} className="!mb-3">
                                 I'm <span className="text-amber-400">Nuthapon Sripornprasert</span>
                             </Title>
-                            <Title level={4} className="mb-10"><span className="text-amber-400">Backend/DevOps Engineer</span></Title>
+                            <Title level={4} className="mb-10"><span className="text-amber-400">IT Strategy Manager</span></Title>
                             <Paragraph className="mt-2 !mb-2">
                                 <EnvironmentOutlined className="mr-2" />Bangkok, Thailand
                             </Paragraph>
@@ -74,9 +74,8 @@ const Greeting: React.FC<Props> = ({ isComp }) => {
                                 <ManOutlined className="mr-2" />Gender: Male
                             </Paragraph>
                             <Paragraph className="!mb-8">
-                                Backend/DevOps Engineer with 4+ years of experience building scalable fintech systems on Python/Django and GCP infrastructure.
-                                Currently expanding into AWS cloud architecture. Seeking a Cloud/DevOps Engineer role to apply infrastructure automation and
-                                regulatory-compliant system design skills.
+                                IT Strategy Manager at KGI Securities, working on IT Strategy & Transformation reporting to the CTO.
+                                Background in Backend/DevOps engineering (Python/Django, GCP) from 2+ years at a Bank of Thailand-regulated fintech.
                             </Paragraph>
                             <Space size="large" wrap>
                                 <Button
