@@ -1,63 +1,40 @@
 import React from "react";
-import { Typography, Tag, theme } from "antd";
-import { CaretRightOutlined, EnvironmentOutlined, ClockCircleOutlined } from "@ant-design/icons";
-import { motion } from "framer-motion";
+import { EnvironmentOutlined, ClockCircleOutlined } from "@ant-design/icons";
 
-import StatCardSection from "@/components/StatCardSection";
+import Reveal from "@/components/Reveal";
+import SpotlightCard from "@/components/SpotlightCard";
 import { AboutContent, Props } from "@/interfaces/globalInterfaces";
 import aboutData from "@/data/About.json";
 
-const { Paragraph, Text } = Typography;
-
-const ACCENT_COLOR = "#ffcc00";
 const about: AboutContent = aboutData;
-const BODY_FONT = "!text-sm !font-normal";
-const BODY_TEXT = `${BODY_FONT} !text-white`;
 
-const StrengthList: React.FC<{ items: string[] }> = ({ items }) => (
-  <ul className="mt-2 ml-4">
-    {items.map((item) => (
-      <li key={item} className={`!mb-0 ${BODY_TEXT}`}>
-        <CaretRightOutlined className="mr-1" />{item}
-      </li>
-    ))}
-  </ul>
+const About: React.FC<Props> = ({ isComp }) => (
+    <section className="mx-auto max-w-content px-6 py-12 text-white">
+        <Reveal>
+            <h2 className="mb-4 text-3xl font-bold">About Me</h2>
+            <p className="mb-2 font-semibold text-accent">{about.headline}</p>
+            <p className="mb-6 max-w-3xl text-muted">{about.summary}</p>
+        </Reveal>
+        <ul className={`grid gap-4 ${isComp ? "grid-cols-2" : "grid-cols-1"}`}>
+            {about.strengths.map((strength, index) => (
+                <li key={strength}>
+                    <Reveal delay={index * 0.1} className="h-full">
+                        <SpotlightCard>{strength}</SpotlightCard>
+                    </Reveal>
+                </li>
+            ))}
+        </ul>
+        <Reveal className="mt-6 flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+                <span className="text-muted">Looking for:</span>
+                {about.lookingFor.roles.map((role) => (
+                    <span key={role} className="rounded-full border border-line px-3 py-0.5 text-sm">{role}</span>
+                ))}
+            </div>
+            <p className="text-muted"><EnvironmentOutlined className="mr-2" />Location: {about.lookingFor.location}</p>
+            <p className="text-muted"><ClockCircleOutlined className="mr-2" />Availability: {about.lookingFor.availability}</p>
+        </Reveal>
+    </section>
 );
-
-const About: React.FC<Props> = ({ isComp }) => {
-  const { token } = theme.useToken();
-  return (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6 }}
-    className="flex justify-center my-6"
-  >
-    <div className="w-full" style={{ maxWidth: 960, padding: "0 16px", fontFamily: token.fontFamily }}>
-      <StatCardSection isComp={isComp} title="About Me" accentColor={ACCENT_COLOR}>
-        <Paragraph className={`${BODY_FONT} !mb-2 !text-amber-400`}>{about.headline}</Paragraph>
-        <Paragraph className={BODY_TEXT}>{about.summary}</Paragraph>
-
-        <Text className={BODY_TEXT}>What I'm good at</Text>
-        <StrengthList items={about.strengths} />
-
-        <Text className={`${BODY_TEXT} block mt-4`}>What I'm looking for</Text>
-        <div className={`mt-2 flex flex-col gap-1 ${BODY_TEXT}`}>
-          <div className="flex gap-2 flex-wrap items-center">
-            <Text className={BODY_TEXT}>Roles:</Text>
-            {about.lookingFor.roles.map((role) => <Tag key={role} color="blue" className={BODY_FONT}>{role}</Tag>)}
-          </div>
-          <div>
-            <Text className={BODY_TEXT}><EnvironmentOutlined className="mr-2" />Location: {about.lookingFor.location}</Text>
-          </div>
-          <div>
-            <Text className={BODY_TEXT}><ClockCircleOutlined className="mr-2" />Availability: {about.lookingFor.availability}</Text>
-          </div>
-        </div>
-      </StatCardSection>
-    </div>
-  </motion.div>
-);
-};
 
 export default About;

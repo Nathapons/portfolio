@@ -153,3 +153,13 @@ export interface ContactInfo {
     email: string;
     cvPath: string;
 }
+
+export interface ProfileContent {
+    name: string;
+    role: string;
+    location: string;
+    tagline: string;
+    photo: string;
+    githubUrl: string;
+    linkedinUrl: string;
+}

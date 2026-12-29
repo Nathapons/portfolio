@@ -1,107 +1,41 @@
-import React, { useEffect, useState } from "react";
-import { Typography, Card, Tag, Row, Col, ConfigProvider } from "antd"
-import { CalendarOutlined, EnvironmentOutlined, ProjectOutlined, ProductOutlined, CaretRightOutlined } from "@ant-design/icons"
-import { motion } from "framer-motion"
+import React from "react";
 
-import { ExperienceItem } from "../interfaces/globalInterfaces"
-import { Props } from "../interfaces/globalInterfaces";
-import Experience from "../data/Experience.json"
+import Reveal from "@/components/Reveal";
+import SpotlightCard from "@/components/SpotlightCard";
+import { ExperienceItem, Props } from "@/interfaces/globalInterfaces";
+import experienceData from "@/data/Experience.json";
 
-const { Title, Paragraph } = Typography
+const experiences: ExperienceItem[] = experienceData;
 
-const WorkExperience: React.FC<Props> = ({ isComp }) => {
-    const [workExperienceData, setWorkExperienceData] = useState<ExperienceItem[]>([]);
-
-    useEffect(() => {
-        setWorkExperienceData(Experience);
-    }, [])
-
-    return (
-        <div className="py-10 px-6">
-            <div className="max-w-6xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    <ConfigProvider
-                        theme={{
-                            token: {
-                                colorText: '#ffcc00',
-                                fontSizeHeading3: (isComp ? 35 : 24)
-                            },
-                        }}
-                    >
-                        <Title level={3} className="text-center">Work Experience</Title>
-                        <Paragraph className="text-center text-lg text-yellow">My professional journey and key achievements</Paragraph>
-                    </ConfigProvider>
-                </motion.div>
-                <Row gutter={[24, 24]}>
-                    <Col span={24}>
-                        <div className="relative">
-                            <div
-                                className="absolute top-1 bottom-1 w-[2px]"
-                                style={{ left: 3, backgroundColor: "rgba(255, 255, 255, 0.15)" }}
-                            />
-                            <div className="flex flex-col gap-6">
-                                {workExperienceData.map((job, index) => (
-                                    <div key={job.id.toString()} className="grid grid-cols-[8px_1fr] gap-3">
-                                        <div className="pt-2">
-                                            <div
-                                                role="img"
-                                                aria-label={`${job.position} at ${job.company}, ${job.duration}`}
-                                                className="w-2 h-2 rounded-full"
-                                                style={{ backgroundColor: "#ffcc00" }}
-                                            />
-                                        </div>
-                                        <motion.div
-                                            initial={{ opacity: 0, x: 50 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                                        >
-                                            <Card className="shadow-lg hover:shadow-xl transition-shadow">
-                                                <div className="flex justify-between items-start mb-4">
-                                                    <div>
-                                                        <Title level={5} className="!mt-0 !mb-0">{job.position}</Title>
-                                                        <Paragraph className="!mb-0"><ProjectOutlined className="mr-2" />Project: {job.project}</Paragraph>
-                                                        <Paragraph className="!mb-0"><ProductOutlined className="mr-2" />{job.company}</Paragraph>
-                                                        <Paragraph className="!mb-1">
-                                                            <CalendarOutlined className="mr-2" />
-                                                            <time style={{ fontSize: 14, fontWeight: 400, color: "#8c8c8c" }}>{job.duration}</time>
-                                                        </Paragraph>
-                                                        <Paragraph className="!mb-0"><EnvironmentOutlined className="mr-2" />{job.location}</Paragraph>
-                                                    </div>
-                                                </div>
-                                                {isComp && (
-                                                    <div className="mb-4">
-                                                        <strong>Key Achievements:</strong>
-                                                        <ul className="mt-2 ml-4">
-                                                            {job.achievements.map((achievement, i) => (
-                                                                <li key={i} className="!mb-0">
-                                                                    <CaretRightOutlined className="mr-1" />{achievement}
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                )}
-                                                <div>
-                                                    {job.technologies.map((tech, i) => (
-                                                        <Tag key={i} color="blue" className="mb-1">
-                                                            {tech}
-                                                        </Tag>
-                                                    ))}
-                                                </div>
-                                            </Card>
-                                        </motion.div>
-                                    </div>
-                                ))}
-                            </div>
+const WorkExperience: React.FC<Props> = ({ isComp }) => (
+    <section className="mx-auto max-w-content px-6 py-12 text-white">
+        <Reveal>
+            <h2 className="mb-6 text-3xl font-bold">Work Experience</h2>
+        </Reveal>
+        <div className="flex flex-col gap-4">
+            {experiences.map((job, index) => (
+                <Reveal key={job.id.toString()} className={`grid gap-2 ${isComp ? "grid-cols-[210px_1fr] gap-5" : "grid-cols-1"}`}>
+                    <p className={`text-sm text-muted ${isComp ? "pt-6" : ""}`}>{job.duration}</p>
+                    <SpotlightCard>
+                        <h3 className="font-semibold">{job.position}</h3>
+                        <p className="font-semibold text-accent">{job.company}</p>
+                        <p className="text-sm text-muted">{job.project !== "-" && `Project: ${job.project} · `}{job.location}</p>
+                        <details open={index === 0} className="mt-3">
+                            <summary className="cursor-pointer text-sm">Key achievements</summary>
+                            <ul className="ml-5 mt-2 list-disc text-sm text-muted">
+                                {job.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
+                            </ul>
+                        </details>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            {job.technologies.map((technology) => (
+                                <span key={technology} className="rounded-full border border-line px-3 py-0.5 text-xs">{technology}</span>
+                            ))}
                         </div>
-                    </Col>
-                </Row>
-            </div>
+                    </SpotlightCard>
+                </Reveal>
+            ))}
         </div>
-    )
-}
+    </section>
+);
 
 export default WorkExperience;
