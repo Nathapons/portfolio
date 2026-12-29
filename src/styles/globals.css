@@ -89,7 +89,7 @@ body {
 
 body {
   overflow-x: hidden;
-  color: rgb(var(--foreground-rgb));
+  color: #eceef2;
   background-color: #0f1013;
 }
 
