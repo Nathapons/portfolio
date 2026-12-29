@@ -19,10 +19,18 @@ export interface TechStackItem {
     alt: string;
 }
 
+export interface CompanyLogo {
+    src: string;
+    /** Width / height of the left-hand symbol to keep from a wide wordmark. */
+    cropRatio?: number;
+    zoom?: number;
+}
+
 export interface ExperienceItem {
     id: Number;
     position: string;
     company: string;
+    logo: CompanyLogo;
     location: string;
     duration: string;
     project: string;
@@ -152,4 +160,14 @@ export interface AboutContent {
 export interface ContactInfo {
     email: string;
     cvPath: string;
+}
+
+export interface ProfileContent {
+    name: string;
+    role: string;
+    location: string;
+    tagline: string;
+    photo: string;
+    githubUrl: string;
+    linkedinUrl: string;
 }

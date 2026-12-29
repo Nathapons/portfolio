@@ -1,63 +1,33 @@
 import React from "react";
-import { Props, ContactInfo } from '../interfaces/globalInterfaces';
-import contactData from '@/data/Contact.json';
-import { LinkedinOutlined, GithubOutlined, FacebookOutlined, InstagramOutlined, MailOutlined } from '@ant-design/icons';
-import { Col, Row, Typography, ConfigProvider } from 'antd';
+import { LinkedinOutlined, MailOutlined } from "@ant-design/icons";
 
-const { Title } = Typography;
+import { Props, ContactInfo, ProfileContent, AboutContent } from "@/interfaces/globalInterfaces";
+import Reveal from "@/components/Reveal";
+import contactData from "@/data/Contact.json";
+import profileData from "@/data/Profile.json";
+import aboutData from "@/data/About.json";
+
 const contact: ContactInfo = contactData;
+const profile: ProfileContent = profileData;
+const about: AboutContent = aboutData;
 
-const Connect: React.FC<Props> = ({ isComp }) => {
-    const linkedinUrl: string = 'https://www.linkedin.com/in/nuthapon-sripornprasert-a41138213/';
-    const githubUrl: string = 'https://github.com/Nathapons';
-    const facebookUrl: string = 'https://www.facebook.com/nax.seekid/?locale=th_TH';
-    const instragramUrl: string = 'https://www.instagram.com/nuthapon.s/';
+const BUTTON = "inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold";
 
-    return (
-        <Row style={{alignItems: "center", textAlign: "center", paddingTop: "20px", paddingBottom: "20px"}}>
-            <Col span={24}>
-                <ConfigProvider
-                    theme={{
-                        token: {
-                            colorText: 'white',
-                            fontSizeHeading3: (isComp ? 35 : 24)
-                        },
-                    }}
-                >
-                    <Title level={3} style={{ textAlign: 'center' }}>Connect</Title>
-                </ConfigProvider>
-            </Col>
-            <Col span={24}>
-                <Row gutter={isComp ? [100, 100] : [50, 50]} justify="center" align="middle" style={{marginTop: "20px"}}>
-                    <Col xs={4} sm={4} md={4} lg={4} xl={4} xxl={4} flex="none">
-                        <a href={facebookUrl} target='_blank' rel="noopener noreferrer">
-                            <FacebookOutlined className="fb-icon" style={{color: "#1677ff", fontSize: (isComp) ? '50px' : '30px'}}/>
-                        </a>
-                    </Col>
-                    <Col xs={4} sm={4} md={4} lg={4} xl={4} xxl={4} flex="none">
-                        <a href={githubUrl} target='_blank' rel="noopener noreferrer">
-                            <GithubOutlined className="github-icon" style={{color: "black", fontSize: (isComp) ? '50px' : '30px'}}/>
-                        </a>
-                    </Col>
-                    <Col xs={4} sm={4} md={4} lg={4} xl={4} xxl={4} flex="none">
-                        <a href={linkedinUrl} target='_blank' rel="noopener noreferrer">
-                            <LinkedinOutlined className="linkedin-icon" style={{color: "#1677ff", fontSize: (isComp) ? '50px' : '30px'}}/>
-                        </a>
-                    </Col>
-                    <Col xs={4} sm={4} md={4} lg={4} xl={4} xxl={4} flex="none">
-                        <a href={`mailto:${contact.email}`}>
-                            <MailOutlined style={{color: "#52c41a", fontSize: (isComp) ? '50px' : '30px'}}/>
-                        </a>
-                    </Col>
-                    <Col xs={4} sm={4} md={4} lg={4} xl={4} xxl={4} flex="none">
-                        <a href={instragramUrl} target='_blank' rel="noopener noreferrer">
-                            <InstagramOutlined style={{color: "rgb(240, 6, 45)", fontSize: (isComp) ? '50px' : '30px'}}/>
-                        </a>
-                    </Col>
-                </Row>
-            </Col>
-        </Row>
-    );
-};
+const Connect: React.FC<Props> = ({ isComp }) => (
+    <section className="border-t border-line px-6 py-14 text-center text-white">
+        <Reveal>
+            <h2 className={`mb-3 font-bold ${isComp ? "text-3xl" : "text-2xl"}`}>Connect</h2>
+            <p className="mb-6 text-muted">{about.lookingFor.availability}</p>
+            <div className="flex flex-wrap justify-center gap-2">
+                <a className={`${BUTTON} border-accent bg-accent text-black hover:text-black`} href={`mailto:${contact.email}`}>
+                    <MailOutlined />Email me
+                </a>
+                <a className={`${BUTTON} border-line hover:border-accent hover:text-white`} href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                    <LinkedinOutlined />LinkedIn
+                </a>
+            </div>
+        </Reveal>
+    </section>
+);
 
 export default Connect;

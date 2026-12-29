@@ -14,7 +14,7 @@ const MenuButton: React.FC<MenuBarProps> = ({ menuItems }) => {
         <>
             <Button 
                 onClick={toggleDrawer} 
-                style={{marginLeft: '10px', backgroundColor: '#ffcc00', color: 'white'}}
+                style={{marginLeft: '10px', backgroundColor: '#fbbf24', color: 'black'}}
             >
                 Menu
             </Button>
