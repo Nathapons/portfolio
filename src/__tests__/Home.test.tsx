@@ -35,6 +35,12 @@ describe('home-redesign', () => {
     expect(screen.getByText(experienceData[1].achievements[0])).toBeInTheDocument()
   })
 
+  it('company-logo: shows the logo of each company', () => {
+    const { container } = render(<WorkExperience isComp />)
+    const sources = Array.from(container.querySelectorAll('img')).map((image) => image.getAttribute('src'))
+    expect(sources).toEqual(experienceData.map((job) => `${import.meta.env.BASE_URL}${job.logo.src}`))
+  })
+
   it('home-redesign: hero does not show gender', () => {
     render(<Greeting isComp />)
     expect(screen.queryByText(/gender/i)).not.toBeInTheDocument()

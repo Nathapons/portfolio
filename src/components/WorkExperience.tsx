@@ -1,5 +1,6 @@
 import React from "react";
 
+import CompanyMark from "@/components/CompanyMark";
 import Reveal from "@/components/Reveal";
 import SpotlightCard from "@/components/SpotlightCard";
 import { ExperienceItem, Props } from "@/interfaces/globalInterfaces";
@@ -17,9 +18,14 @@ const WorkExperience: React.FC<Props> = ({ isComp }) => (
                 <Reveal key={job.id.toString()} className={`grid gap-2 ${isComp ? "grid-cols-[210px_1fr] gap-5" : "grid-cols-1"}`}>
                     <p className={`text-sm text-muted ${isComp ? "pt-6" : ""}`}>{job.duration}</p>
                     <SpotlightCard>
-                        <h3 className="font-semibold">{job.position}</h3>
-                        <p className="font-semibold text-accent">{job.company}</p>
-                        <p className="text-sm text-muted">{job.project !== "-" && `Project: ${job.project} · `}{job.location}</p>
+                        <div className="flex items-start gap-3">
+                            <CompanyMark {...job.logo} />
+                            <div>
+                                <h3 className="font-semibold">{job.position}</h3>
+                                <p className="font-semibold text-accent">{job.company}</p>
+                                <p className="text-sm text-muted">{job.project !== "-" && `Project: ${job.project} · `}{job.location}</p>
+                            </div>
+                        </div>
                         <details open={index === 0} className="mt-3">
                             <summary className="cursor-pointer text-sm">Key achievements</summary>
                             <ul className="ml-5 mt-2 list-disc text-sm text-muted">
