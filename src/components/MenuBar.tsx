@@ -1,35 +1,22 @@
 import React from 'react';
-import { Row, Col, ConfigProvider, Typography } from 'antd';
-import { Link } from 'react-router-dom';
-import { MenuBarProps, MenuItemProps } from '../interfaces/globalInterfaces';
+import { NavLink } from 'react-router-dom';
+import { MenuBarProps } from '@/interfaces/globalInterfaces';
 
-const { Title } = Typography;
-
-const MenuBar: React.FC<MenuBarProps> = ({ menuItems }) => {
-    return (
-        <Row gutter={[30, 0]} style={{marginRight: '2px'}}>
-            {menuItems.map((item: MenuItemProps, index: number) => {
-                return (
-                    <Col key={index}>
-                        <Link to={item.path} style={{textDecoration: 'none'}}>
-                            <ConfigProvider
-                                theme={{
-                                    token: {
-                                        colorText: 'white',
-                                        fontSize: 16,
-                                    },
-                                }}
-                            >
-                                <Title level={4} style={{margin: 0}}>
-                                    {item.icon}{item.name}
-                                </Title>
-                            </ConfigProvider>
-                        </Link>
-                    </Col>
-                );
-            })}
-        </Row>
-    );
-};
+const MenuBar: React.FC<MenuBarProps> = ({ menuItems }) => (
+    <nav className="flex gap-7 text-sm">
+        {menuItems.map((item) => (
+            <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                    `border-b-2 py-1 transition-colors hover:text-white ${isActive ? 'border-accent text-white' : 'border-transparent text-muted'}`
+                }
+            >
+                {item.name}
+            </NavLink>
+        ))}
+    </nav>
+);
 
 export default MenuBar;

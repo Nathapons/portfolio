@@ -18,7 +18,6 @@ const ACCENT_COLOR = "#ffcc00";
 
 const lightOnDark = {
   token: { colorText: "white", colorTextSecondary: "#a1a1aa" },
-  components: { Tag: { defaultColor: "rgba(0, 0, 0, 0.88)" } },
 };
 
 // จำนวนแท็กสูงสุดที่โชว์ต่อโปรเจกต์ก่อนจะยุบเหลือ badge "+N" เพื่อไม่ให้

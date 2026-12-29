@@ -17,7 +17,6 @@ const projects: ProjectItem[] = ProjectData as ProjectItem[];
 // All text white, headings (Title) yellow — this page's fixed detail theme.
 const lightOnDark = {
   token: { colorText: "white", colorTextSecondary: "white", colorTextDescription: "white", colorTextHeading: "#ffcc00" },
-  components: { Tag: { defaultColor: "rgba(0, 0, 0, 0.88)" } },
 };
 
 // Sections stagger in top-to-bottom on mount instead of appearing all at once.

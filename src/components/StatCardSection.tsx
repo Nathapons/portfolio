@@ -2,8 +2,8 @@ import React from "react";
 import styled from "styled-components";
 import { Props } from "../interfaces/globalInterfaces";
 
-const CARD_BG = '#22232a';
-const CARD_BORDER = '#3a3b44';
+const CARD_BG = '#181a1f';
+const CARD_BORDER = '#272a32';
 
 const Card = styled.div<{ $accent: string }>`
     width: 100%;

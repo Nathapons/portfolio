@@ -194,9 +194,9 @@ export default function SkillsPanel({ isComp }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
-            className="flex justify-center mt-6"
+            className="flex justify-center py-12"
         >
-            <div className="w-full" style={{ maxWidth: 960, padding: '0 16px' }}>
+            <div className="w-full" style={{ maxWidth: 1040, padding: '0 24px' }}>
                 <StatCardSection isComp={isComp} title={active.label} accentColor={active.accent}>
                     <TabBar>
                         {tabs.map((tab) => (
