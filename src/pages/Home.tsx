@@ -6,6 +6,7 @@ import WorkExperience from "../components/WorkExperience";
 import SkillMarquee from "../components/SkillMarquee";
 import FeaturedProjects from "../components/FeaturedProjects";
 import Connect from "../components/Connect";
+import LatestCertificates from "../components/LatestCertificates";
 
 const Home: React.FC = () => {
   const [isComp, setIsComp] = useState(true);
@@ -37,6 +38,9 @@ const Home: React.FC = () => {
       </div>
       <div id="work_experience">
         <WorkExperience isComp={isComp} />
+      </div>
+      <div id="certificates">
+        <LatestCertificates isComp={isComp} />
       </div>
       <div id="skills">
         <SkillsPanel isComp={isComp} />

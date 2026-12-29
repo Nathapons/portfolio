@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import FeaturedProjects from '@/components/FeaturedProjects'
 import WorkExperience from '@/components/WorkExperience'
 import Greeting from '@/components/Greeting'
+import LatestCertificates from '@/components/LatestCertificates'
+import certificateData from '@/data/Certificate.json'
 import MenuBar from '@/components/MenuBar'
 import projectData from '@/data/ProjectData.json'
 import experienceData from '@/data/Experience.json'
@@ -14,6 +16,15 @@ describe('home-redesign', () => {
     render(<MemoryRouter><FeaturedProjects isComp /></MemoryRouter>)
     projectData.slice(0, 3).forEach((project) => {
       expect(screen.getByText(project.title).closest('a')).toHaveAttribute('href', `/project/${project.id}`)
+    })
+  })
+
+  it('home-redesign: shows the latest certificates with their image and credential link', () => {
+    render(<MemoryRouter><LatestCertificates isComp /></MemoryRouter>)
+    certificateData.slice(0, 3).forEach((certificate) => {
+      const link = screen.getByText(certificate.title).closest('a')
+      expect(link).toHaveAttribute('href', certificate.credentialUrl)
+      expect(link?.querySelector('img')).toHaveAttribute('src', certificate.imageUrl)
     })
   })
 
