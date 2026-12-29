@@ -9,7 +9,6 @@ const { Title, Text, Paragraph } = Typography;
 // All text white, headings (Title) yellow — matches the generic detail page's theme.
 const lightOnDark = {
   token: { colorText: "white", colorTextSecondary: "white", colorTextHeading: "#ffcc00" },
-  components: { Tag: { defaultColor: "rgba(0, 0, 0, 0.88)" } },
 };
 
 // Sections stagger in top-to-bottom on mount instead of appearing all at once.
