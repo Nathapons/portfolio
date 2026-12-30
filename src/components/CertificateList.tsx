@@ -64,7 +64,7 @@ const CertificateList: React.FC<Props> = ({ isComp }) => {
                             onClick={() => openModal(cert)}
                         >
                             <Meta
-                                title={<Title level={5} className="text-wrap text-center">{cert.title}</Title>}
+                                title={<Title level={5} className="text-wrap text-center" style={{ color: "black" }}>{cert.title}</Title>}
                                 className="h-[50px]"
                             />
                         </Card>
